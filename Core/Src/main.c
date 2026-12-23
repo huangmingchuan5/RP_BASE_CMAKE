@@ -23,7 +23,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "BSP_KEY.h"
+#include "BSP_LED.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -86,14 +87,14 @@ int main(void)
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
-  MX_GPIO_Init();
+  MX_GPIO_Init();           //初始化GPIO引脚   -->  用来开启关断电压源
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  LED_GPIO_Config();
+  Key_GPIO_Config();
 	uint8_t txMsg[] = "USART1 PA9 / 10  --> OK \r\n";
-	uint8_t rxData;
-	HAL_UART_Transmit(&huart1,txMsg,sizeof(txMsg)-1,HAL_MAX_DELAY);
- 
+  
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,7 +102,15 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    //测试过程中一直橙色LED不亮 --> 经查，是3V3_UNI电源未开启（）
+    if(Key_Scan(KEY_GPIO_PORT, KEY_PIN) == KEY_ON)
+    {
+      HAL_GPIO_WritePin(LED_GPIO_PORT, LED_PIN, 0);           //低电平点亮LED
+      HAL_UART_Transmit(&huart1, txMsg, sizeof(txMsg) - 1, HAL_MAX_DELAY);
+      HAL_Delay(1000);
+      LED_OFF;
+    }
+    
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
