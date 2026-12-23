@@ -57,13 +57,13 @@ void MX_GPIO_Init(void)
   HAL_GPIO_Init(UNI_GPIO_PORT, &GPIO_InitStruct);
   HAL_GPIO_WritePin(UNI_GPIO_PORT, UNI_PIN, GPIO_PIN_RESET);     //SET置1表示关闭(DEFAULT)
 
-  /* Configure GPIO pin : PE7  3V3_RTC -->  RTC电源开关 */
+  /* Configure GPIO pin : PE7  3V3_RTC -->  I2C设备电源开关 */
   GPIO_InitStruct.Pin = RTC_PIN;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(RTC_GPIO_PORT, &GPIO_InitStruct);
-  HAL_GPIO_WritePin(RTC_GPIO_PORT, RTC_PIN, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(RTC_GPIO_PORT, RTC_PIN, GPIO_PIN_RESET);
 
   /* Configure GPIO pin : PE8  3V3_WIFI -->  WIFI电源开关 */
   GPIO_InitStruct.Pin = WIFI_PIN;
